@@ -479,7 +479,7 @@ pages.push({
   desc: "شهادات وبرامج تدريبية: كتابة المحتوى التسويقي والإعلاني من Rami Badrah Academy، وفن سرد القصص من IESE Business School.",
   back: HOME,
   next: { href: "/contact/", label: "أخيراً" },
-  body: `${ph(no("learning"), "التعلّم المستمر", "9 سنوات من العمل لا تعني أن نتوقف عن التعلّم", "أخصّص وقتاً كل عام لأتعلّم أدوات جديدة وأعيد النظر في طريقتي، حتى يبقى ما أكتبه طازجاً.", false, "learning")}
+  body: `${ph(no("learning"), "التعلّم المستمر", "9 سنوات من العمل لا تعني أن نتوقف عن التعلّم", "أخصّص وقتاً كل عام لأتعلّم أدوات جديدة وأعيد النظر في طريقتي، ليبقى ما أقدّمه حديثاً ومواكباً لآخر التطورات في المجال.", false, "learning")}
 <div class="pinned">
   <figure><div class="paper"><img src="/assets/cert-a.webp" alt="شهادة إتمام برنامج كتابة المحتوى التسويقي والإعلاني من Rami Badrah Academy" width="559" height="398" loading="lazy"></div><figcaption><p class="meta">Rami Badrah Academy · المملكة المتحدة · أكتوبر — ديسمبر 2025</p><h3>كتابة المحتوى التسويقي والإعلاني</h3><p>برنامج تدريبي شامل من 45 ساعة.</p></figcaption></figure>
   <figure><div class="paper"><img src="/assets/cert-b.webp" alt="شهادة دورة فن سرد القصص من IESE Business School عبر Coursera" width="557" height="402" loading="lazy"></div><figcaption><p class="meta">IESE Business School · عبر Coursera · يوليو 2026</p><h3>فن سرد القصص (The Art of Storytelling)</h3><p>دورة معتمدة من كلية IESE لإدارة الأعمال.</p></figcaption></figure>

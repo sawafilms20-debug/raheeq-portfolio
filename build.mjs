@@ -97,8 +97,8 @@ ${pager}
 /* -------------------------------------------------------------- pieces */
 
 const n = (v) => `<span class="num">${v}</span>`;
-const ph = (num, eyebrow, h1, lead, small) =>
-  `<header class="ph${lead ? " has-lead" : ""}${small ? " small" : ""}"><span class="ph-n" aria-hidden="true">${num}</span><div><p class="eyebrow">${eyebrow}</p><h1>${h1}</h1></div>${lead ? `<p class="lead">${lead}</p>` : ""}</header>`;
+const ph = (num, eyebrow, h1, lead, small, art) =>
+  `<header class="ph${lead ? " has-lead" : ""}${small ? " small" : ""}${art ? " has-art" : ""}"><span class="ph-n" aria-hidden="true">${num}</span>${art ? `<img class="ph-art" src="/assets/art-${art}.webp" alt="" aria-hidden="true">` : ""}<div><p class="eyebrow">${eyebrow}</p><h1>${h1}</h1></div>${lead ? `<p class="lead">${lead}</p>` : ""}</header>`;
 const ext = (href, label) => `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
 const HOME = { href: "/", label: "الفهرس" };
 const STRATEGY = { href: "/strategy/", label: "كل الحسابات", crumb: "الاستراتيجية" };
@@ -139,7 +139,7 @@ pages.push({
 <section id="toc">
   <div class="toc-head"><div><p class="kicker">مجالات عملي</p><h2>من أين تحب أن تبدأ؟</h2></div><p class="lead">اختر مجالاً لتشاهد أعماله، وارجع إلى هذه الصفحة من أي قسم.</p></div>
   <nav class="toc" aria-label="الفهرس">
-    ${AREAS.map(([s, t, d], i) => `<a href="/${s}/"><span class="n">${String(i + 1).padStart(2, "0")}</span><span class="t">${t}</span><span class="d">${d}</span><span class="arr" aria-hidden="true">←</span></a>`).join("\n    ")}
+    ${AREAS.map(([s, t, d], i) => `<a href="/${s}/"><span class="n">${String(i + 1).padStart(2, "0")}</span><span class="t">${t}</span><span class="d">${d}</span><img class="ill" src="/assets/art-${s}.webp" alt="" loading="lazy"><span class="arr" aria-hidden="true">←</span></a>`).join("\n    ")}
   </nav>
 </section>`,
 });
@@ -153,7 +153,7 @@ pages.push({
   desc: "أقود فريق المحتوى في EXEEDin وأضع استراتيجية حسابات قادة ومؤسسين في الخليج: أكثر من مليون مشاهدة على ثلاثة حسابات.",
   back: HOME,
   next: { href: "/strategy/law-firm/", label: "الحساب الأول" },
-  body: `${ph(no("strategy"), "الخبرة الحالية · EXEEDin · 2025 — حتى الآن", "قائدة المحتوى واستراتيجية البراند على LinkedIn", "أقود فريق المحتوى في EXEEDin، وأضع استراتيجية حسابات قادة ومؤسسين في الخليج: التموضع، والجمهور المستهدف، وخطة النشر، والكتابة، والمراجعة، وقراءة الأرقام كل شهر.")}
+  body: `${ph(no("strategy"), "الخبرة الحالية · EXEEDin · 2025 — حتى الآن", "قائدة المحتوى واستراتيجية البراند على LinkedIn", "أقود فريق المحتوى في EXEEDin، وأضع استراتيجية حسابات قادة ومؤسسين في الخليج: التموضع، والجمهور المستهدف، وخطة النشر، والكتابة، والمراجعة، وقراءة الأرقام كل شهر.", false, "strategy")}
 <div class="mega">${n("1,000,000+")}<p>مشاهدة على ثلاثة حسابات أدرتُ محتواها</p></div>
 <nav class="cases" aria-label="الحسابات الثلاثة">
   <a href="/strategy/law-firm/"><span class="n">01</span><h3>مؤسس مكتب محاماة في السعودية</h3><span class="fig">${n("7.4×")}<span>نمو المتابعين خلال 14 شهراً</span></span><span class="more">التفاصيل ←</span></a>
@@ -254,7 +254,7 @@ pages.push({
   desc: "دورات وورش ومؤتمرات: تدريب في جامعة حمص، مؤتمر إكسيد للنمو على لينكدإن، وورشة ممولة من الاتحاد الأوروبي بـ400 مشارك.",
   back: HOME,
   next: { href: "/scripts/", label: "القسم التالي" },
-  body: `${ph(no("training"), "LinkedIn Coach &amp; Speaker · 2026", "مدرّبة ومتحدثة في بناء الحضور على LinkedIn", "نقلت ما نطبّقه مع القادة في الخليج إلى الطلاب والمهنيين، حضورياً وأونلاين. اختر فعالية لتقرأ ماذا فعلت وكيف.")}
+  body: `${ph(no("training"), "LinkedIn Coach &amp; Speaker · 2026", "مدرّبة ومتحدثة في بناء الحضور على LinkedIn", "نقلت ما نطبّقه مع القادة في الخليج إلى الطلاب والمهنيين، حضورياً وأونلاين. اختر فعالية لتقرأ ماذا فعلت وكيف.", false, "training")}
 <div class="events">
   ${[
     ["homs-university", "homs.webp", "رحيق كنجو تقدّم تدريباً في جامعة حمص", "جامعة حمص · 6 ساعات · حضوري", "LinkedIn: من بناء الملف إلى صناعة الفرص", "تدريب لطلاب الجامعة على بناء حضورهم المهني."],
@@ -373,7 +373,7 @@ pages.push({
   desc: "سكريبتات فيديو وإعلانات وحملات متكاملة منذ 2020: سكريبت إعلاني لجهة صحية خليجية، حلقات يوتيوب معرفية، وعيّنات في مجالات مختلفة.",
   back: HOME,
   next: { href: "/brand/", label: "القسم التالي" },
-  body: `${ph(no("scripts"), "السكريبت والحملات الإعلانية", "قصص قصيرة تبيع الفكرة", "أكتب سكريبتات الفيديو والإعلانات منذ 2020، وأبنيها على قصة واضحة ورسالة واحدة يتذكرها المشاهد.")}
+  body: `${ph(no("scripts"), "السكريبت والحملات الإعلانية", "قصص قصيرة تبيع الفكرة", "أكتب سكريبتات الفيديو والإعلانات منذ 2020، وأبنيها على قصة واضحة ورسالة واحدة يتذكرها المشاهد.", false, "scripts")}
 <div class="duo flip">
   <div class="samples">
     <p class="kicker">اقرأ وشاهد</p>
@@ -406,7 +406,7 @@ pages.push({
   desc: "بناء علامة أحد أهم عملاء Lilac Marketing Events في دبي من الصفر: الرسالة، الإعلانات، الدورات، الموقع، وتوجيه التصميم.",
   back: HOME,
   next: { href: "/writing/", label: "القسم التالي" },
-  body: `${ph(no("brand"), "بناء براند من الصفر · Lilac Marketing Events · دبي", "علامة جديدة، برسالة واضحة من اليوم الأول", "مع فريق المحتوى، بنينا براند أحد أهم عملاء الشركة من الصفر.")}
+  body: `${ph(no("brand"), "بناء براند من الصفر · Lilac Marketing Events · دبي", "علامة جديدة، برسالة واضحة من اليوم الأول", "مع فريق المحتوى، بنينا براند أحد أهم عملاء الشركة من الصفر.", false, "brand")}
 <div class="three" style="margin-top:22px">
   <div><p class="kicker">التحدي</p><p style="font-size:18px">عميل رئيسي يدخل السوق بلا هوية واضحة ولا صوت يميّزه.</p></div>
   <div class="ink"><p class="kicker">دوري</p><p style="font-size:19px;color:var(--paper)">كتبتُ كل شيء، من الرسالة الأساسية إلى آخر سطر في الموقع، ووجّهت فريق التصميم ليطابق كل تصميم شخصية العلامة.</p></div>
@@ -435,7 +435,7 @@ pages.push({
   desc: "Ghostwriting على LinkedIn: أكثر من 100 منشور شهرياً لمكاتب محاماة رائدة في السعودية، ومقالات وكتابة تسويقية.",
   back: HOME,
   next: { href: "/career/", label: "القسم التالي" },
-  body: `${ph(no("writing"), "الكتابة الاحترافية", "أكتب بصوت غيري، وكأنه صوته تماماً")}
+  body: `${ph(no("writing"), "الكتابة الاحترافية", "أكتب بصوت غيري، وكأنه صوته تماماً", "", false, "writing")}
 <div class="mega">${n("100+")}<p><span class="eyebrow" style="display:block">Ghostwriting على LinkedIn</span>منشور شهرياً لمكاتب محاماة رائدة في السعودية، بمحتوى يناسب مجالها وثقافة الخليج.</p></div>
 <div class="samples">
   <div style="border-top:0"><span class="eyebrow">مدرّب مسار مهني في السعودية</span><h3>منشورات LinkedIn، ومادة دورة تدريبية، ودليل مهني كامل</h3><p class="links">${ext(DOC + "1hx0qjKynlwR8eumG-M0Uq5B978jWfPG1SYgSTfgAtME/edit", "اقرأ عيّنة من العمل")}</p></div>
@@ -455,7 +455,7 @@ pages.push({
   desc: "من كاتبة مقالات طبية في 2018 إلى قائدة محتوى واستراتيجية براند ومدرّبة LinkedIn في 2026.",
   back: HOME,
   next: { href: "/learning/", label: "القسم التالي" },
-  body: `${ph(no("career"), "المسيرة المهنية", "من كاتبة مقالات إلى قائدة محتوى", "من 2018 حتى اليوم، وعملت مع جميع هذه الجهات عن بُعد.")}
+  body: `${ph(no("career"), "المسيرة المهنية", "من كاتبة مقالات إلى قائدة محتوى", "من 2018 حتى اليوم، وعملت مع جميع هذه الجهات عن بُعد.", false, "career")}
 <ol class="tl">
   ${[
     ["2018", "كاتبة مقالات طبية", "Alshaar Company"],
@@ -479,7 +479,7 @@ pages.push({
   desc: "شهادات وبرامج تدريبية: كتابة المحتوى التسويقي والإعلاني من Rami Badrah Academy، وفن سرد القصص من IESE Business School.",
   back: HOME,
   next: { href: "/contact/", label: "أخيراً" },
-  body: `${ph(no("learning"), "التعلّم المستمر", "9 سنوات من العمل لا تعني أن نتوقف عن التعلّم", "أخصّص وقتاً كل عام لأتعلّم أدوات جديدة وأعيد النظر في طريقتي، حتى يبقى ما أكتبه طازجاً.")}
+  body: `${ph(no("learning"), "التعلّم المستمر", "9 سنوات من العمل لا تعني أن نتوقف عن التعلّم", "أخصّص وقتاً كل عام لأتعلّم أدوات جديدة وأعيد النظر في طريقتي، حتى يبقى ما أكتبه طازجاً.", false, "learning")}
 <div class="pinned">
   <figure><div class="paper"><img src="/assets/cert-a.webp" alt="شهادة إتمام برنامج كتابة المحتوى التسويقي والإعلاني من Rami Badrah Academy" width="559" height="398" loading="lazy"></div><figcaption><p class="meta">Rami Badrah Academy · المملكة المتحدة · أكتوبر — ديسمبر 2025</p><h3>كتابة المحتوى التسويقي والإعلاني</h3><p>برنامج تدريبي شامل من 45 ساعة.</p></figcaption></figure>
   <figure><div class="paper"><img src="/assets/cert-b.webp" alt="شهادة دورة فن سرد القصص من IESE Business School عبر Coursera" width="557" height="402" loading="lazy"></div><figcaption><p class="meta">IESE Business School · عبر Coursera · يوليو 2026</p><h3>فن سرد القصص (The Art of Storytelling)</h3><p>دورة معتمدة من كلية IESE لإدارة الأعمال.</p></figcaption></figure>
@@ -505,7 +505,7 @@ pages.push({
       <a href="${MAIN}">raheeqkanjo.com<span>الموقع</span></a>
     </div>
   </div>
-  <img class="mark" src="/assets/logo.webp" alt="شعار رحيق" width="360" height="470">
+  <img class="mark" src="/assets/art-contact.webp" alt="" aria-hidden="true">
 </section>`,
 });
 

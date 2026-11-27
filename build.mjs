@@ -130,7 +130,6 @@ pages.push({
     <h1 class="cover-name">رحيق كنجو</h1>
     <p class="cover-line">لكل علامة صوتٌ يشبهها، ومهمتي أن أجده.</p>
     <p class="lead">أهلاً، أنا رحيق. أؤمن أن لكل علامة صوتاً لا يشبه غيره، وأحبّ أن أساعد أصحابها على إيصاله بوضوح إلى جمهورهم. منذ 2018 وأنا أكتب وأبني استراتيجيات المحتوى لقادة ومؤسسين وعلامات تجارية، واليوم أدرّب الأشخاص على ما تعلّمته خلال هذه السنوات.</p>
-    <a class="go" href="#toc">تعرّف على أعمالي <span aria-hidden="true">↓</span></a>
   </div>
   <div class="cover-photo">
     <div class="arch"><img src="/assets/portrait.webp" alt="رحيق كنجو" width="900" height="885" fetchpriority="high"></div>

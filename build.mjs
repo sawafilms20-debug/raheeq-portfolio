@@ -69,7 +69,7 @@ ${slug === "404" ? '<meta name="robots" content="noindex">' : `<link rel="canoni
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Tajawal:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=El+Messiri:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Tajawal:wght@300;400;500;700&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
@@ -124,16 +124,16 @@ pages.push({
   desc: "ملف أعمال رحيق كنجو: استراتيجية البراند وقيادة المحتوى على LinkedIn، التدريب والتحدث، السكريبت والحملات، وبناء العلامات من الصفر.",
   bare: true,
   body: `<section class="cover">
-  <h1 class="cover-name">رحيق كنجو</h1>
-  <div class="cover-photo">
-    <div class="arch"><img src="/assets/portrait.webp" alt="رحيق كنجو" width="900" height="885" fetchpriority="high"></div>
-    <div class="stamp" aria-hidden="true"><span><b>2026</b>Portfolio</span></div>
-  </div>
   <div class="cover-text">
     <p class="cover-roles">Brand Strategist · Content Lead · Coach</p>
+    <h1 class="cover-name">رحيق كنجو</h1>
     <p class="cover-line">لكل علامة صوتٌ يشبهها، ومهمتي أن أجده.</p>
     <p class="lead">أهلاً، أنا رحيق. أؤمن أن لكل علامة صوتاً لا يشبه غيره، وأحبّ أن أساعد أصحابها على إيصاله بوضوح إلى جمهورهم. منذ 2018 وأنا أكتب وأبني استراتيجيات المحتوى لقادة ومؤسسين وعلامات تجارية، واليوم أدرّب الأشخاص على ما تعلّمته خلال هذه السنوات.</p>
     <a class="go" href="#toc">تعرّف على أعمالي <span aria-hidden="true">↓</span></a>
+  </div>
+  <div class="cover-photo">
+    <div class="arch"><img src="/assets/portrait.webp" alt="رحيق كنجو" width="900" height="885" fetchpriority="high"></div>
+    <div class="stamp" aria-hidden="true"><span><b>2026</b>Portfolio</span></div>
   </div>
 </section>
 <section id="toc">

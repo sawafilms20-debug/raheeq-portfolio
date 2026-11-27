@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import crypto from "node:crypto";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SITE = "https://portfolio.raheeqkanjo.com";
@@ -511,10 +512,26 @@ pages.push({
 
 /* --------------------------------------------------------------- write */
 
+/* Every local asset is linked with a hash of its content, so a browser can never
+   pair a new page with an old stylesheet or picture from its cache. */
+const hashes = new Map();
+const hashOf = (file) => {
+  if (!hashes.has(file)) {
+    const full = path.join(ROOT, "assets", file);
+    hashes.set(file, fs.existsSync(full) ? crypto.createHash("sha1").update(fs.readFileSync(full)).digest("hex").slice(0, 8) : "");
+  }
+  return hashes.get(file);
+};
+const versioned = (html) =>
+  html.replace(/((?:src|href)=")\/assets\/([^"?#]+)"/g, (m, pre, file) => {
+    const h = hashOf(file);
+    return h ? `${pre}/assets/${file}?v=${h}"` : m;
+  });
+
 for (const p of pages) {
   const dir = path.join(ROOT, p.slug);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), page(p));
+  fs.writeFileSync(path.join(dir, "index.html"), versioned(page(p)));
 }
 fs.writeFileSync(path.join(ROOT, "CNAME"), "portfolio.raheeqkanjo.com\n");
 fs.writeFileSync(path.join(ROOT, ".nojekyll"), "");
@@ -525,6 +542,6 @@ fs.writeFileSync(
 );
 fs.writeFileSync(
   path.join(ROOT, "404.html"),
-  page({ slug: "404", title: "الصفحة غير موجودة", desc: "الصفحة غير موجودة.", body: `${ph("404", "خطأ", "هذه الصفحة غير موجودة")}<a class="go" href="/">ارجع إلى الفهرس <span aria-hidden="true">←</span></a>` })
+  versioned(page({ slug: "404", title: "الصفحة غير موجودة", desc: "الصفحة غير موجودة.", body: `${ph("404", "خطأ", "هذه الصفحة غير موجودة")}<a class="go" href="/">ارجع إلى الفهرس <span aria-hidden="true">←</span></a>` }))
 );
 console.log(`built ${pages.length} pages`);

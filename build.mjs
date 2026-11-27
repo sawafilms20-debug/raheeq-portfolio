@@ -137,7 +137,7 @@ pages.push({
   </div>
 </section>
 <section id="toc">
-  <div class="toc-head"><div><p class="kicker">مجالات عملي</p><h2>من أين تحب أن تبدأ؟</h2></div><p class="lead">اختر مجالاً لتشاهد أعماله، وارجع إلى هذه الصفحة من أي قسم.</p></div>
+  <div class="toc-head"><h2>مجالات عملي</h2></div>
   <nav class="toc" aria-label="الفهرس">
     ${AREAS.map(([s, t, d], i) => `<a href="/${s}/"><span class="n">${String(i + 1).padStart(2, "0")}</span><span class="t">${t}</span><span class="d">${d}</span><img class="ill" src="/assets/art-${s}.webp" alt="" loading="lazy"><span class="arr" aria-hidden="true">←</span></a>`).join("\n    ")}
   </nav>

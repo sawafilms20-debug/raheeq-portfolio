@@ -37,6 +37,41 @@ const titleOf = (href) => {
   return p ? p.short || p.title : "";
 };
 
+
+/* Structured data: the portfolio is one more page about the same person the main
+   site describes, so it points at that site's Person node instead of inventing one. */
+const PERSON_ID = "https://raheeqkanjo.com/#person";
+const PERSON = {
+  "@type": "Person",
+  "@id": PERSON_ID,
+  name: "رحيق كنجو",
+  alternateName: ["Raheeq Kanjo", "Raheek Kanjo", "رحيق كنجو"],
+  url: MAIN,
+  image: `${SITE}/assets/portrait.webp`,
+  jobTitle: "Brand Strategist · Content Lead · Coach",
+  sameAs: [SITE + "/", "https://www.linkedin.com/in/raheekkanjo/", "https://www.instagram.com/raheek_kanjo/", "https://www.facebook.com/raheeq.kanjo/"],
+};
+function jsonLd({ slug, full, desc, url, back, short, title }) {
+  if (slug === "404") return "";
+  const graph = [
+    { "@type": "WebSite", "@id": `${SITE}/#website`, url: `${SITE}/`, name: "رحيق كنجو — ملف الأعمال", inLanguage: "ar", publisher: { "@id": PERSON_ID } },
+    PERSON,
+  ];
+  if (!slug) {
+    graph.push({ "@type": "ProfilePage", "@id": `${url}#page`, url, name: full, description: desc, inLanguage: "ar", isPartOf: { "@id": `${SITE}/#website` }, mainEntity: { "@id": PERSON_ID }, primaryImageOfPage: `${SITE}/assets/portrait.webp` });
+  } else {
+    const items = [{ name: "الفهرس", item: `${SITE}/` }];
+    if (back && back.href !== "/") items.push({ name: back.crumb || back.label, item: `${SITE}${back.href}` });
+    items.push({ name: short || title, item: url });
+    graph.push(
+      { "@type": "WebPage", "@id": `${url}#page`, url, name: full, description: desc, inLanguage: "ar", isPartOf: { "@id": `${SITE}/#website` }, about: { "@id": PERSON_ID }, author: { "@id": PERSON_ID }, breadcrumb: { "@id": `${url}#breadcrumb` } },
+      { "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`, itemListElement: items.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, item: x.item })) }
+    );
+  }
+  const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+  return `<script type="application/ld+json">${json}</script>\n`;
+}
+
 function page({ slug, title, short, desc, back, next, body, bare }) {
   const url = `${SITE}/${slug ? slug + "/" : ""}`;
   const top = (slug || "").split("/")[0];
@@ -47,7 +82,7 @@ function page({ slug, title, short, desc, back, next, body, bare }) {
   const pager = next
     ? `<nav class="pager" aria-label="التنقل بين الصفحات"><a class="back" href="${back ? back.href : "/"}">→ ${back ? back.label : "الفهرس"}</a><a class="next" href="${next.href}"><small>${next.label || "التالي"}</small><b>${next.title || titleOf(next.href)} ←</b></a></nav>`
     : "";
-  const full = `${title} | رحيق كنجو`;
+  const full = slug ? `${title} | رحيق كنجو` : "رحيق كنجو | ملف الأعمال: استراتيجية البراند ومحتوى LinkedIn";
   return `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -65,7 +100,13 @@ ${slug === "404" ? '<meta name="robots" content="noindex">' : `<link rel="canoni
 <meta property="og:image" content="${SITE}/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="رحيق كنجو — ملف الأعمال">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${full}">
+<meta name="twitter:description" content="${desc}">
+<meta name="author" content="رحيق كنجو">
+<link rel="author" href="${MAIN}">
+${jsonLd({ slug, full, desc, url, back, short, title })}
 <meta name="theme-color" content="#f3eadb">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -333,7 +374,7 @@ const REVIEWS = [
 pages.push({
   slug: "training/eu-workshop",
   short: "ورشة الاتحاد الأوروبي",
-  title: "صناعة المحتوى والعلامة الشخصية على LinkedIn — ورشة ممولة من الاتحاد الأوروبي",
+  title: "ورشة LinkedIn ممولة من الاتحاد الأوروبي",
   desc: "ندوتان مباشرتان ضمن برنامج Mediterranean Youth in Action: 400 مشارك، 107 تقييمات، ومتوسط تقييم 4.71 من 5.",
   back: TRAINING,
   next: { href: "/scripts/", label: "القسم التالي" },
@@ -511,6 +552,8 @@ pages.push({
 
 /* --------------------------------------------------------------- write */
 
+const TODAY = new Date().toISOString().slice(0, 10);
+
 /* Every local asset is linked with a hash of its content, so a browser can never
    pair a new page with an old stylesheet or picture from its cache. */
 const hashes = new Map();
@@ -537,7 +580,7 @@ fs.writeFileSync(path.join(ROOT, ".nojekyll"), "");
 fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.writeFileSync(
   path.join(ROOT, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${SITE}/${p.slug ? p.slug + "/" : ""}</loc></url>`).join("\n")}\n</urlset>\n`
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${SITE}/${p.slug ? p.slug + "/" : ""}</loc><lastmod>${TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`
 );
 fs.writeFileSync(
   path.join(ROOT, "404.html"),

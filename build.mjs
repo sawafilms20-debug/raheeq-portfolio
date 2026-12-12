@@ -49,7 +49,7 @@ const PERSON = {
   url: MAIN,
   image: `${SITE}/assets/portrait.webp`,
   jobTitle: "Brand Strategist · Content Lead · Coach",
-  sameAs: [SITE + "/", "https://www.linkedin.com/in/raheekkanjo/", "https://www.instagram.com/raheek_kanjo/", "https://www.facebook.com/raheeq.kanjo/"],
+  sameAs: ["https://www.linkedin.com/in/raheekkanjo/", "https://www.instagram.com/raheek_kanjo/", "https://www.facebook.com/raheeq.kanjo/"],
 };
 function jsonLd({ slug, full, desc, url, back, short, title }) {
   if (slug === "404") return "";
@@ -91,7 +91,7 @@ function page({ slug, title, short, desc, back, next, body, bare }) {
 <title>${full}</title>
 <meta name="description" content="${desc}">
 ${slug === "404" ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
-<meta property="og:type" content="website">
+<meta property="og:type" content="${slug ? "article" : "profile"}">
 <meta property="og:site_name" content="رحيق كنجو — ملف الأعمال">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="${full}">
